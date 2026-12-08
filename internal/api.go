@@ -33,7 +33,6 @@ const (
     requestIDKey contextKey     = "RequestID"
     validatedDataKey contextKey = "validatedData"
     userEntityKey contextKey    = "userEntity"    
-    endpointName contextKey     = "endpointName"
     endpointSpec contextKey     = "endpointSpec"
     errorInfoKey contextKey     = "errorInfo"
     // strings
@@ -41,11 +40,12 @@ const (
     // paths
     mainLogPath string          = "./logs"
 )
-
 // globals
-var apiEnv *ApiEnvironment
-var UserRoles map[string]*Role
-var SystemUser *User
+var (
+    apiEnv *ApiEnvironment
+    UserRoles map[string]*Role
+    SystemUser *User
+)
 
 // region core
 // init api (ctor)

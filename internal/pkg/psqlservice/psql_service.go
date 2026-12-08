@@ -271,9 +271,9 @@ func (db *PsqlService[T, PT]) buildCriteria(
 }
 // find by ID
 func (db *PsqlService[T, PT]) DoFindById(ctx context.Context, id int) (PT, bool) {	
-    idStr := strconv.Itoa(id)
-    rawQuery := fmt.Sprintf("SELECT * FROM %s WHERE id = %s", db.tableName, idStr)
-    results, err := db.DoFindByRawQuery(ctx, rawQuery, 1, 0)
+    idStr           := strconv.Itoa(id)
+    rawQuery        := fmt.Sprintf("SELECT * FROM %s WHERE id = %s", db.tableName, idStr)
+    results, err    := db.DoFindByRawQuery(ctx, rawQuery, 1, 0)
     if err != nil  {
         return nil, false
     }

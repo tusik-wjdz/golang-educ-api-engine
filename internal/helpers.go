@@ -191,7 +191,7 @@ func ApplyNumVPtr[T Number](origV **T, iV IncomingValue) bool {
         return true
     }
     // now we can check dereferenced value
-    if (*val != **origV) {
+    if *val != **origV {
         *origV = val
         return true
     }
@@ -247,12 +247,12 @@ func FPathExists(p string) (bool, error) {
 // ==================================================
 // fan-out
 func fanOut[T any](
-    done <-chan int, // done 
-    stream <-chan T, // stream channel of any type
-    f func(d <-chan int, s <-chan T) <-chan T, // delegated func to fan out
-) []<-chan T { // list of running workors with delegated func. signature
-    cpus    := runtime.NumCPU() // fetch number of CPUs
-    workers := make([]<-chan T, cpus) // prepare same numbers of workers
+    done <-chan int,                            // done 
+    stream <-chan T,                            // stream channel of any type
+    f func(d <-chan int, s <-chan T) <-chan T,  // delegated func to fan out
+) []<-chan T {                                  // list of running workors with delegated func. signature
+    cpus    := runtime.NumCPU()                 // fetch number of CPUs
+    workers := make([]<-chan T, cpus)           // prepare same numbers of workers
     for i := 0; i < cpus; i++ {
         workers[i] = f(done, stream)
     }
@@ -260,11 +260,9 @@ func fanOut[T any](
 }
 // fan-in
 func fanIn[T any](done <-chan int, workers ... <-chan T) <-chan T {
-    var wg sync.WaitGroup
-    // create "fanned-in" chan
-    fannedInChan := make(chan T)
-    // func for "transfer" data from worker's output chan to fanIn stream chan
-    moveData := func(fOutChan <-chan T) {
+    var wg sync.WaitGroup    
+    fannedInChan    := make(chan T)                // create "fanned-in" chan    
+    moveData        := func(fOutChan <-chan T) {   // func for "transfer" data from worker's output chan to fanIn stream chan
         defer wg.Done()
         for w := range fOutChan {
             select {
@@ -279,9 +277,8 @@ func fanIn[T any](done <-chan int, workers ... <-chan T) <-chan T {
         wg.Add(1)
         go moveData(w)
     }
-    // we have to wait for all to close fannedInChan
     go func() {
-        wg.Wait()
+        wg.Wait()                               // we have to wait for all to close fannedInChan
         close(fannedInChan)
     }()
 
