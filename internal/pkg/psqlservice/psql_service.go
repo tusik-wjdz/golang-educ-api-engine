@@ -483,7 +483,7 @@ func (db *PsqlService[T, PT]) DoBatchDelete(
     query       := fmt.Sprintf("DELETE FROM %s WHERE id IN (%s)", tableName, idsStr)
     // try exec
     cmdTag, err := db.pool.Exec(ctx, query)
-    if(err != nil) {
+    if err != nil {
         return 0, fmt.Errorf("Unable to DELETE passed set: %v", err)
     }
     // otherwise get affected rows counter
